@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shifo navbat: onlayn qabulga yozilish</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap">
+<style>
+:root{--bg:#F1F7F6;--card:#fff;--ink:#0E2A34;--mut:#587280;--line:#D0E1DF;--ac:#0B7A75;--acink:#fff;--warn:#C0392B;--soft:#E2F0EE;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1A1F;--card:#132830;--ink:#E6F1F0;--mut:#92AAB0;--line:#244047;--ac:#3FC2B8;--acink:#06201F;--warn:#FF8A78;--soft:#173A40}}
+:root[data-theme="dark"]{--bg:#0C1A1F;--card:#132830;--ink:#E6F1F0;--mut:#92AAB0;--line:#244047;--ac:#3FC2B8;--acink:#06201F;--warn:#FF8A78;--soft:#173A40}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Onest,system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+h1{font-size:24px;font-weight:800;margin:0;letter-spacing:-.01em}
+h2{font-size:20px;margin:0 0 8px}h3{font-size:16px;margin:16px 0 6px}
+.seg{display:flex;background:var(--soft);border-radius:12px;padding:4px;gap:4px}
+.seg button{border:0;background:transparent;color:var(--ink);font:inherit;font-weight:500;padding:8px 18px;border-radius:9px;cursor:pointer}
+.seg button.on{background:var(--ac);color:var(--acink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.note{font-size:14px;color:var(--mut);margin:0 0 14px}
+.mut{color:var(--mut)}
+label{display:block;font-weight:500;font-size:14px;margin:12px 0 0}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:4px}
+textarea{min-height:84px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400}.chk input{width:auto;margin-top:5px}
+.btn{font:inherit;font-weight:700;background:var(--ac);color:var(--acink);border:0;border-radius:10px;padding:11px 20px;cursor:pointer;margin-top:14px}
+.btn.ghost{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+.err{color:var(--warn);font-size:14px;min-height:20px;margin:8px 0 0}
+.tk{display:grid;grid-template-columns:auto 1fr;background:var(--ac);color:var(--acink);border-radius:16px;overflow:hidden;margin-bottom:12px}
+.tk .n{font-size:38px;font-weight:800;padding:20px 22px;border-right:2px dashed rgba(127,127,127,.6);display:flex;align-items:center}
+.tk .tt{padding:16px 18px;align-self:center}
+.dash{display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start}
+.item{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:pointer}
+.item.on{border-color:var(--ac);box-shadow:inset 3px 0 0 var(--ac)}
+.item small{display:block;color:var(--mut)}
+.tag{font-size:12px;font-weight:700;border-radius:20px;padding:2px 9px;background:var(--soft);color:var(--ac);margin-left:6px;vertical-align:middle}
+.tag.u{background:transparent;border:1px solid var(--warn);color:var(--warn)}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:4px 12px;margin:0}.kv dt{color:var(--mut)}.kv dd{margin:0}
+.hx{border-left:3px solid var(--line);padding:2px 0 2px 10px;margin:6px 0;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.row select{width:auto;margin:14px 0 0}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;max-width:90%}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.stats div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px}.stats b{font-size:22px;display:block}.stats span{font-size:13px;color:var(--mut)}hr{border:0;border-top:1px solid var(--line);margin:18px 0}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:0 10px}
+@media(max-width:800px){.dash{grid-template-columns:1fr}.g2{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<header><h1>Shifo navbat</h1>
+<div class="seg"><button id="tp" class="on">Bemor</button><button id="td">Shifokor</button></div></header>
+
+<section id="pv" class="card" style="max-width:560px">
+<div id="form">
+<h2>Qabulga yozilish</h2>
+<p class="note">Hayotga xavf bo‘lsa 103 ga qo‘ng‘iroq qiling.</p>
+<label>F.I.Sh.<input id="fio" autocomplete="name"></label>
+<div class="g2"><label>JShShIR (14 raqam)<input id="pn" inputmode="numeric" maxlength="14"></label>
+<label>Tug‘ilgan sana<input id="dob" type="date"></label></div>
+<label>Telefon<input id="ph" type="tel" placeholder="+998 90 123 45 67" autocomplete="tel"></label>
+<div class="g2"><label>Yo‘nalish<select id="sp"></select></label><label>Shifokor<select id="dr"></select></label></div>
+<div class="g2"><label>Sana<select id="dt"></select></label><label>Vaqt<select id="tm"></select></label></div>
+<label>Shikoyat<textarea id="cm"></textarea></label>
+<label class="chk"><input id="ur" type="checkbox"><span>Holat shoshilinch (og‘ir og‘riq, yuqori harorat)</span></label>
+<label class="chk"><input id="ok" type="checkbox"><span>Ma’lumotlarimni qayta ishlashga roziman</span></label>
+<p class="err" id="err"></p>
+<button class="btn" id="go">Navbat olish</button>
+</div>
+<div id="ticket" hidden></div>
+<hr><h3>Navbatni tekshirish</h3>
+<div class="g2"><label>Navbat raqami<input id="ck1" placeholder="T-001"></label><label>JShShIR<input id="ck2" inputmode="numeric" maxlength="14"></label></div>
+<button class="btn ghost" id="ckb">Tekshirish</button><div id="ckr"></div>
+</section>
+
+<section id="dv" hidden>
+<div id="login" class="card" style="max-width:420px">
+<h2>Shifokor kirishi</h2>
+<label>Shifokor ID<input id="uid" autocomplete="username" placeholder="DR-1001"></label>
+<label>Kod<input id="code" type="password" autocomplete="current-password"></label>
+<p class="err" id="lerr"></p>
+<button class="btn" id="lgo">Kirish</button>
+</div>
+<div id="dash" hidden>
+<div class="row" style="justify-content:space-between;margin-bottom:12px"><b id="who"></b><button class="btn ghost" id="out" style="margin:0">Chiqish</button></div>
+<div class="stats" id="stats"></div>
+<div class="dash">
+<div><div class="seg" style="margin-bottom:10px"><button id="tq" class="on">Navbat</button><button id="tdn">Yakunlangan</button></div>
+<input id="srch" placeholder="Ism, JShShIR yoki navbat raqami" style="margin:0 0 10px">
+<div id="list"></div></div>
+<div class="card" id="detail"></div>
+</div></div>
+</section>
+<div id="toast" hidden></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+const SUPA_URL="PASTE_PROJECT_URL",SUPA_KEY="PASTE_ANON_KEY";
+const sb=supabase.createClient(SUPA_URL,SUPA_KEY,{auth:{persistSession:false}});
+let DOCS=[],SPECS=[];
+const ST={kutmoqda:"Kutmoqda",qabulda:"Qabulda",yakunlandi:"Yakunlandi",bekor:"Bekor qilingan"};
+let rows=[],db=null,me=null,sel=null,tab="queue",q="",tkId=null,tt;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const z=n=>String(n).padStart(2,"0");
+const fmt=t=>{const d=new Date(t);return `${z(d.getDate())}.${z(d.getMonth()+1)}.${d.getFullYear()} ${z(d.getHours())}:${z(d.getMinutes())}`};
+const age=s=>{const b=new Date(s),n=new Date();let a=n.getFullYear()-b.getFullYear(),m=n.getMonth()-b.getMonth();if(m<0||(m===0&&n.getDate()<b.getDate()))a--;return a};
+function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,3500)}
+const docInfo=id=>{const d=DOCS.find(x=>x.id===id)||{};return{doctorName:d.name,spec:d.spec,room:d.room}};
+const toRow=r=>({id:r.id,fio:r.fio,pinfl:r.pinfl,dob:r.dob,phone:r.phone,complaint:r.complaint,urgent:r.urgent,doctorId:r.doctor_id,ticket:r.ticket,date:r.visit_date,time:r.visit_time,status:r.status,diagnosis:r.diagnosis,treatment:r.treatment,allergy:r.allergy,temp:(r.vitals||{}).temp,bp:(r.vitals||{}).bp,pulse:(r.vitals||{}).pulse,next:r.next_visit,views:r.views||[],referredFrom:r.referred_from,createdAt:Date.parse(r.created_at),startedAt:r.started_at?Date.parse(r.started_at):0,doneAt:r.done_at?Date.parse(r.done_at):0,...docInfo(r.doctor_id)});
+const toDb=p=>({fio:p.fio,pinfl:p.pinfl,dob:p.dob,phone:p.phone,complaint:p.complaint,urgent:p.urgent,doctor_id:p.doctorId,ticket:p.ticket,visit_date:p.date,visit_time:p.time,status:p.status,diagnosis:p.diagnosis||null,treatment:p.treatment||null,allergy:p.allergy||null,vitals:{temp:p.temp||"",bp:p.bp||"",pulse:p.pulse||""},next_visit:p.next||null,views:p.views||[],referred_from:p.referredFrom||null,started_at:p.startedAt?new Date(p.startedAt).toISOString():null,done_at:p.doneAt?new Date(p.doneAt).toISOString():null});
+async function put(p){
+  const i=rows.findIndex(r=>r.id===p.id),old=rows[i];
+  if(i<0)rows.push(p);else rows[i]=p;
+  const req=i<0?sb.from("patients").insert({id:p.id,...toDb(p)}):sb.from("patients").update(toDb(p)).eq("id",p.id);
+  const {error}=await req;
+  if(error){
+    if(i<0)rows=rows.filter(r=>r.id!==p.id);else rows[i]=old;
+    toast(error.code==="23505"?"Bu vaqt shu shifokorda band. Boshqa vaqt yoki shifokorni tanlang.":"Saqlab bo‘lmadi: "+error.message);
+    if(me)load();renderList();renderDetail();return false;
+  }
+  renderTicket();renderList();renderDetail();return true;
+}
+async function init(){
+  const {data,error}=await sb.from("doctors").select("*").order("name");
+  if(error||!data.length){toast("Serverga ulanib bo‘lmadi yoki shifokorlar kiritilmagan");return}
+  DOCS=data;SPECS=[...new Set(DOCS.map(d=>d.spec))];
+  $("#sp").innerHTML=SPECS.map(x=>`<option>${esc(x)}</option>`).join("");
+  $("#dt").innerHTML=DAYS().map(d=>`<option>${d}</option>`).join("");
+  await loadTaken();fillDocs();
+}
+
+function setView(v){
+  $("#pv").hidden=v!=="p";$("#dv").hidden=v!=="d";
+  $("#tp").classList.toggle("on",v==="p");$("#td").classList.toggle("on",v==="d");
+}
+$("#tp").onclick=()=>setView("p");$("#td").onclick=()=>setView("d");
+
+$("#go").onclick=()=>{
+  const v=id=>$(id).value.trim(),e=m=>{$("#err").textContent=m};
+  const fio=v("#fio"),pn=v("#pn"),dob=v("#dob"),ph=v("#ph"),sp=v("#sp"),cm=v("#cm");
+  if(fio.length<5)return e("F.I.Sh. ni to‘liq kiriting.");
+  if(!/^\d{14}$/.test(pn))return e("JShShIR aniq 14 ta raqamdan iborat bo‘lishi kerak.");
+  if(!dob||new Date(dob)>new Date())return e("Tug‘ilgan sanani to‘g‘ri kiriting.");
+  if(!/^\+?\d[\d\s-]{8,}$/.test(ph))return e("Telefon raqamini to‘g‘ri kiriting.");
+  if(cm.length<3)return e("Shikoyatingizni qisqacha yozing.");
+  if(!$("#ok").checked)return e("Davom etish uchun rozilik belgisini qo‘ying.");
+  e("");
+  const dt=$("#dt").value,tm=$("#tm").value;if(!tm)return e("Tanlangan kunda bo‘sh vaqt yo‘q. Boshqa sanani tanlang.");
+  const d=freeDoc(sp,$("#dr").value,dt,tm);if(!d)return e("Bu vaqt band bo‘lib qoldi. Boshqa vaqtni tanlang.");
+  const p={id:crypto.randomUUID(),fio,pinfl:pn,dob,phone:ph,complaint:cm,urgent:$("#ur").checked,doctorId:d.id,...docInfo(d.id),ticket:d.room+"-"+dt.slice(8)+tm.replace(":",""),status:"kutmoqda",date:dt,time:tm,createdAt:Date.now()};
+  $("#go").disabled=true;
+  put(p).then(async ok=>{$("#go").disabled=false;if(!ok){await loadTaken();fillTimes();return}tkId=p.id;["#fio","#pn","#dob","#ph","#cm"].forEach(i=>$(i).value="");$("#ur").checked=false;$("#ok").checked=false;await loadTaken();renderTicket()});
+};
+function renderTicket(){
+  fillTimes();const p=rows.find(r=>r.id===tkId);
+  $("#form").hidden=!!p;const t=$("#ticket");t.hidden=!p;if(!p)return;
+  const ahead=rows.filter(r=>r.doctorId===p.doctorId&&r.status==="kutmoqda"&&r.createdAt<p.createdAt).length;
+  t.innerHTML=`<h2>Navbatingiz tayyor</h2><div class="tk"><div class="n">${esc(p.ticket)}</div><div class="tt"><b>${esc(p.doctorName)}</b><br>${esc(p.spec)}, ${esc(p.room)}-xona<br>Qabul: ${esc(p.date||"")} ${esc(p.time||"")}<br>${ST[p.status]}</div></div><p class="note">Navbat raqamingizni eslab qoling. Shifokor sizni JShShIR orqali topadi.</p><button class="btn ghost" id="again" style="margin:0">Yangi navbat olish</button>`;
+  $("#again").onclick=()=>{tkId=null;renderTicket()};
+}
+
+$("#lgo").onclick=login;$("#code").onkeydown=e=>{if(e.key==="Enter")login()};
+async function login(){
+  const id=$("#uid").value.trim().toLowerCase(),pw=$("#code").value;
+  const {error}=await sb.auth.signInWithPassword({email:id+"@klinika.example",password:pw});
+  if(error){$("#lerr").textContent="ID yoki kod noto‘g‘ri. Qayta urinib ko‘ring.";return}
+  $("#lerr").textContent="";$("#code").value="";await enter();
+}
+async function enter(){
+  const {data:{user}}=await sb.auth.getUser();if(!user)return;
+  me=DOCS.find(d=>d.id===user.id);
+  if(!me){$("#lerr").textContent="Bu hisob shifokor sifatida ro‘yxatdan o‘tmagan.";await sb.auth.signOut();return}
+  sel=null;rows=[];$("#login").hidden=true;$("#dash").hidden=false;
+  $("#who").textContent=`${me.name}, ${me.spec}, ${me.room}-xona`;
+  await load();clearInterval(poll);poll=setInterval(load,15000);
+}
+async function load(){
+  if(!me)return;
+  const {data,error}=await sb.from("patients").select("*").order("created_at");
+  if(error){toast("Ma’lumotni yuklab bo‘lmadi");return}
+  rows=data.map(toRow);renderList();if(!sel||!rows.some(r=>r.id===sel))renderDetail();
+}
+async function logout(){clearInterval(poll);await sb.auth.signOut();me=null;sel=null;rows=[];$("#dash").hidden=true;$("#login").hidden=false;$("#list").innerHTML="";renderDetail()}
+$("#out").onclick=logout;
+$("#tq").onclick=()=>{tab="queue";$("#tq").classList.add("on");$("#tdn").classList.remove("on");renderList()};
+$("#tdn").onclick=()=>{tab="done";$("#tdn").classList.add("on");$("#tq").classList.remove("on");renderList()};
+$("#srch").oninput=e=>{q=e.target.value.trim().toLowerCase();renderList()};
+
+function renderList(){
+  if(!me)return;
+  const mine=rows.filter(r=>r.doctorId===me.id);
+  const on=r=>r.status==="kutmoqda"||r.status==="qabulda";
+  let a=mine.filter(r=>tab==="queue"?on(r):r.status==="yakunlandi");
+  if(q)a=a.filter(r=>(r.fio+r.pinfl+r.ticket).toLowerCase().includes(q));
+  a.sort(tab==="queue"?(x,y)=>(y.urgent-x.urgent)||((x.date+x.time)>(y.date+y.time)?1:-1):(x,y)=>y.doneAt-x.doneAt);
+  $("#tq").textContent="Navbat ("+mine.filter(on).length+")";
+  const t0=new Date().setHours(0,0,0,0),c=s=>mine.filter(r=>r.status===s).length;
+  $("#stats").innerHTML=`<div><b>${c("kutmoqda")}</b><span>Kutmoqda</span></div><div><b>${c("qabulda")}</b><span>Qabulda</span></div><div><b>${mine.filter(r=>r.status==="yakunlandi"&&r.doneAt>=t0).length}</b><span>Bugun yakunlangan</span></div>`;
+  $("#list").innerHTML=a.length?a.map(r=>`<button class="item${r.id===sel?" on":""}" data-id="${esc(r.id)}"><b>${esc(r.ticket)}</b> ${esc(r.time||"")} ${esc(r.fio)}${r.urgent&&r.status!=="yakunlandi"?'<span class="tag u">Shoshilinch</span>':""}<span class="tag">${ST[r.status]}</span><small>${esc(r.complaint.slice(0,70))}</small></button>`).join(""):`<p class="mut">${tab==="queue"?"Hozircha navbatda bemor yo‘q.":"Yakunlangan qabullar yo‘q."}</p>`;
+}
+$("#list").onclick=e=>{const b=e.target.closest("[data-id]");if(!b)return;sel=b.dataset.id;const p=rows.find(r=>r.id===sel);if(!p)return;put({...p,views:[...(p.views||[]).slice(-19),{d:me.name,t:Date.now()}]});if(innerWidth<800)$("#detail").scrollIntoView({behavior:"smooth"})};
+
+function renderDetail(){
+  const el=$("#detail"),p=me&&rows.find(r=>r.id===sel&&r.doctorId===me.id);
+  if(!p){el.innerHTML='<p class="mut">Ro‘yxatdan bemorni tanlang.</p>';return}
+  const done=p.status==="yakunlandi",dis=done?"disabled":"";
+  const hist=rows.filter(r=>r.pinfl===p.pinfl&&r.id!==p.id&&r.status==="yakunlandi").sort((x,y)=>y.doneAt-x.doneAt);
+  const others=DOCS.filter(d=>d.id!==me.id);
+  el.innerHTML=`<h2>${esc(p.fio)}<span class="tag">${ST[p.status]}</span></h2>
+<dl class="kv"><dt>JShShIR</dt><dd>${esc(p.pinfl)}</dd><dt>Tug‘ilgan sana</dt><dd>${esc(p.dob)} (${age(p.dob)} yosh)</dd><dt>Telefon</dt><dd>${esc(p.phone)}</dd><dt>Navbat</dt><dd>${esc(p.ticket)}, ${fmt(p.createdAt)}</dd><dt>Shikoyat</dt><dd>${esc(p.complaint)}</dd>${p.referredFrom?`<dt>Yo‘naltirgan</dt><dd>${esc(p.referredFrom)}</dd>`:""}</dl>
+${hist.length?"<h3>Oldingi murojaatlar</h3>"+hist.map(h=>`<div class="hx"><b>${fmt(h.doneAt)}</b>, ${esc(h.doctorName)}<br>Tashxis: ${esc(h.diagnosis)}<br>Davolash: ${esc(h.treatment||"yozilmagan")}</div>`).join(""):""}
+<h3>Ko‘rik ma’lumotlari</h3>
+<div class="g3"><label>Harorat °C<input id="vt" value="${esc(p.temp||"")}" ${dis}></label><label>Bosim<input id="vb" placeholder="120/80" value="${esc(p.bp||"")}" ${dis}></label><label>Puls<input id="vp" value="${esc(p.pulse||"")}" ${dis}></label></div>
+<label>Allergiya va surunkali kasalliklar<input id="al" value="${esc(p.allergy??(hist.find(h=>h.allergy)||{}).allergy??"")}" ${dis}></label>
+<label>Keyingi qabul (ixtiyoriy)<input id="nx" type="date" value="${esc(p.next||"")}" ${dis}></label>
+<label>Tashxis<textarea id="dx" ${dis}>${esc(p.diagnosis||"")}</textarea></label>
+<label>Davolash va retsept<textarea id="rx" ${dis}>${esc(p.treatment||"")}</textarea></label>
+<p class="err" id="derr"></p>
+<button class="btn ghost" data-act="cp" style="margin:0 0 8px">Retseptni nusxalash</button>
+${done?"":`<div class="row">${p.status==="kutmoqda"?'<button class="btn ghost" data-act="start" style="margin-top:0">Qabulni boshlash</button>':""}<button class="btn" data-act="fin" style="margin-top:0">Saqlash va yakunlash</button></div>
+<div class="row"><select id="rt">${others.map(d=>`<option value="${d.id}">${esc(d.name)}, ${esc(d.spec)}</option>`).join("")}</select><button class="btn ghost" data-act="ref">Shifokorga yo‘naltirish</button></div>`}${p.views&&p.views.length?`<hr><p class="note">Ko‘rish jurnali: ${p.views.slice(-5).reverse().map(v=>esc(v.d)+" ("+fmt(v.t)+")").join(", ")}</p>`:""}`;
+}
+$("#detail").onclick=e=>{
+  const act=e.target.dataset.act,p=rows.find(r=>r.id===sel);if(!act||!p||!me)return;
+  const dx=$("#dx").value.trim(),rx=$("#rx").value.trim();
+  Object.assign(p,{temp:$("#vt").value.trim(),bp:$("#vb").value.trim(),pulse:$("#vp").value.trim(),allergy:$("#al").value.trim(),next:$("#nx").value});
+  if(act==="cp"){const t=`Bemor: ${p.fio}\nSana: ${fmt(Date.now())}\nTashxis: ${dx}\nDavolash: ${rx}\nShifokor: ${me.name}`;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast("Retsept nusxalandi"),()=>toast("Nusxalab bo‘lmadi"));return}
+  if(act==="start"){put({...p,status:"qabulda",startedAt:Date.now()});return}
+  if(act==="fin"){
+    if(!dx){$("#derr").textContent="Yakunlashdan oldin tashxisni yozing.";return}
+    put({...p,diagnosis:dx,treatment:rx,status:"yakunlandi",doneAt:Date.now()});sel=null;toast("Qabul yakunlandi");return}
+  if(act==="ref"){
+    const d=DOCS.find(x=>x.id===$("#rt").value);
+    put({...p,doctorId:d.id,doctorName:d.name,spec:d.spec,room:d.room,status:"kutmoqda",referredFrom:me.name,diagnosis:dx,treatment:rx,createdAt:Date.now()});
+    sel=null;toast("Bemor "+d.name+" ga yo‘naltirildi");
+  }
+};
+const ymd=d=>`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`;
+const DAYS=()=>{const a=[];for(let i=0;i<7&&a.length<5;i++){const d=new Date();d.setDate(d.getDate()+i);if(d.getDay())a.push(ymd(d))}return a};
+let taken=[];
+async function loadTaken(){const dt=$('#dt').value;if(!dt)return;const {data}=await sb.rpc('taken_slots',{d:dt});taken=data||[]}
+function freeDoc(sp,dr,dt,tm){const n=id=>taken.filter(t=>t.doctor_id===id).length;return DOCS.filter(d=>d.spec===sp&&(!dr||d.id===dr)&&!taken.some(t=>t.doctor_id===d.id&&t.visit_time===tm)).sort((a,b)=>n(a.id)-n(b.id))[0]}
+function fillTimes(){
+  const sp=$('#sp').value,dr=$('#dr').value,dt=$('#dt').value,n=new Date(),cur=$('#tm').value,o=[];
+  for(let m=540;m<1020;m+=20){const tm=`${z(m/60|0)}:${z(m%60)}`;if(dt===ymd(n)&&m<=n.getHours()*60+n.getMinutes())continue;if(freeDoc(sp,dr,dt,tm))o.push(tm)}
+  $('#tm').innerHTML=o.length?o.map(t=>`<option${t===cur?' selected':''}>${t}</option>`).join(''):'<option value="">Bo‘sh vaqt yo‘q</option>';
+}
+function fillDocs(){$('#dr').innerHTML='<option value="">Avtomatik</option>'+DOCS.filter(d=>d.spec===$('#sp').value).map(d=>`<option value="${d.id}">${esc(d.name)}</option>`).join('');fillTimes()}
+$('#sp').onchange=fillDocs;$('#dr').onchange=fillTimes;$('#dt').onchange=async()=>{await loadTaken();fillTimes()};
+let idle,poll;
+const bump=()=>{clearTimeout(idle);if(me)idle=setTimeout(()=>{$('#out').click();toast('Xavfsizlik uchun tizimdan chiqildi')},3e5)};
+['click','keydown','touchstart'].forEach(v=>addEventListener(v,bump));
+$('#ckb').onclick=async()=>{
+  const t=$('#ck1').value.trim().toUpperCase(),n=$('#ck2').value.trim(),o=$('#ckr');
+  const {data}=await sb.rpc('check_ticket',{t,p:n});const p=data&&data[0];
+  if(!p){o.innerHTML='<p class="err">Bunday navbat topilmadi. Raqam va JShShIRni tekshiring.</p>';return}
+  o.innerHTML=`<p><b>${ST[p.status]}</b>: ${esc(p.doctor_name)}, ${esc(p.room)}-xona, ${esc(p.visit_date)} ${esc(p.visit_time)}</p>`+(p.status==='kutmoqda'?'<button class="btn ghost" id="cx" style="margin:0">Navbatni bekor qilish</button>':'');
+  const c=$('#cx');if(c)c.onclick=async()=>{await sb.rpc('cancel_ticket',{t,p:n});o.innerHTML='<p>Navbat bekor qilindi.</p>';await loadTaken();fillTimes()};
+};
+init();
+renderTicket();
+</script></body></html>
